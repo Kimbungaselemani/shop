@@ -1,0 +1,177 @@
+# 🚀 TanZed Shop - QUICK START GUIDE
+
+## 📌 IMPORTANT: Run SQL First!
+
+Before you do anything else, **you MUST create the database and tables**.
+
+---
+
+## **STEP 1: Create Database Using SQL**
+
+### **Option A: Via phpMyAdmin (EASIEST)**
+
+1. Open your browser → `http://localhost/phpmyadmin/`
+2. Login (usually root / no password)
+3. Click **SQL** tab at the top
+4. **Copy ALL code from this file**: `COMPLETE_SQL_COMMANDS.sql`
+5. **Paste it into the SQL tab**
+6. Click **"Go"** button (bottom right)
+
+✅ **You should see: "Queries executed successfully"**
+
+### **Option B: Via File Import**
+
+1. In phpMyAdmin, go to "Import" tab
+2. Click "Choose File"
+3. Select: `COMPLETE_SQL_COMMANDS.sql`
+4. Click "Go"
+
+### **Option C: Via Command Line**
+
+```bash
+cd C:\xampp\mysql\bin
+mysql -u root -p < C:\xampp1\htdocs\shop\COMPLETE_SQL_COMMANDS.sql
+```
+
+---
+
+## **STEP 2: Start Apache & MySQL**
+
+1. Open **XAMPP Control Panel**
+2. Click **Start** for **Apache**
+3. Click **Start** for **MySQL**
+
+✅ Both should show **"Running"**
+
+---
+
+## **STEP 3: Access the Website**
+
+### **Customer Website:**
+- **Home:** http://localhost/shop/
+- **Products:** http://localhost/shop/products.php
+- **Cart:** http://localhost/shop/cart.php
+
+### **Admin Dashboard:**
+- **Login:** http://localhost/shop/admin/login.php
+- **Username:** `admin`
+- **Password:** `Admin@123`
+
+---
+
+## **STEP 4: Create a Test Customer**
+
+1. Go to http://localhost/shop/register.php
+2. Fill in the form:
+   - First Name: John
+   - Last Name: Doe
+   - Email: john@example.com
+   - Password: Test@123
+3. Click Register
+4. You'll be redirected to login page
+5. Login with your credentials
+
+---
+
+## **STEP 5: Test Full Flow**
+
+1. **Browse Products** → http://localhost/shop/products.php
+2. **Add to Cart** → Click "Add to Cart" button
+3. **View Cart** → Click cart icon (top right)
+4. **Checkout** → Click "Proceed to Checkout"
+5. **Fill Details** → Enter delivery address
+6. **Select Payment** → Choose any payment method
+7. **Complete Order** → See confirmation page
+
+---
+
+## **STEP 6: Check Admin Panel**
+
+1. Go to http://localhost/shop/admin/login.php
+2. Login with: `admin` / `Admin@123`
+3. View:
+   - **Dashboard** → See statistics
+   - **Products** → Add/Edit/Delete products
+   - **Orders** → Manage customer orders
+   - **Users** → See registered users
+   - **Payments** → Track payments
+
+---
+
+## 📁 Key Files Location
+
+| File | Purpose |
+|------|---------|
+| `COMPLETE_SQL_COMMANDS.sql` | Database creation script |
+| `DATABASE_SETUP_GUIDE.md` | Detailed setup documentation |
+| `includes/config.php` | Configuration settings |
+| `index.php` | Home page |
+| `admin/login.php` | Admin login |
+
+---
+
+## ⚠️ Important Settings to Check
+
+**File:** `includes/config.php`
+
+```php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');          // Change if your MySQL has password
+define('DB_NAME', 'ecommerce_shop');
+```
+
+---
+
+## 🔐 Default Login Credentials
+
+| Type | Username | Password |
+|------|----------|----------|
+| Admin | admin | Admin@123 |
+| Customer | (create one) | (create one) |
+
+---
+
+## ✅ Checklist
+
+- [ ] Database created and tables setup
+- [ ] Apache running
+- [ ] MySQL running
+- [ ] Website accessible at http://localhost/shop/
+- [ ] Can register new customer
+- [ ] Can add products to cart
+- [ ] Can complete checkout
+- [ ] Can login to admin panel
+- [ ] Can view orders and products
+
+---
+
+## 🆘 Troubleshooting
+
+### **"No such file or directory" error**
+→ Check file paths in `config.php`
+
+### **"Cannot connect to database"**
+→ Make sure MySQL is running in XAMPP
+
+### **"Port 80 already in use"**
+→ Change Apache port or close other applications
+
+### **Database not found**
+→ Run `COMPLETE_SQL_COMMANDS.sql` again
+
+### **Admin can't login**
+→ Check admins table: `SELECT * FROM admins;`
+
+---
+
+## 📞 Support
+
+For detailed setup info, see: `DATABASE_SETUP_GUIDE.md`
+
+**Email:** admin@tanzedshop.com
+
+---
+
+**Version:** 1.0
+**Created:** January 16, 2026
